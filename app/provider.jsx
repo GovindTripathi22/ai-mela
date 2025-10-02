@@ -1,16 +1,21 @@
-import React, { Children } from 'react'
-import { ThemeProvider as NextThemesProvider } from "next-themes"
+﻿"use client";
 
-function provider() {
+import React from "react";
+import { ThemeProvider as NextThemesProvider } from "next-themes";
+import { SidebarProvider } from "@/components/sidebar/context";
+export function Provider({ children, ...props }) {
     return (
         <NextThemesProvider
             attribute="class"
             defaultTheme="dark"
             enableSystem
             disableTransitionOnChange {...props}>
-            <div>{Children}</div>
+            <SidebarProvider>
+                <SidebarTrigger />
+                <div>
+                    {children}
+                </div>
+            </SidebarProvider>
         </NextThemesProvider>
-    )
+    );
 }
-
-export default provider
